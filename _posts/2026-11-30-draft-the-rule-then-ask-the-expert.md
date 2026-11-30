@@ -11,13 +11,13 @@ thumb: /assets/img/expert-rules-cover.webp
 image: /assets/img/expert-rules-cover.webp
 image_width: 1376
 image_height: 768
-image_alt: "Illustration: Draft the rule, then ask the expert. Loop 1, Surface: collect cases, AI drafts rules, run on new cases, expert corrects. Loop 2, Diagnose: check real outcomes, find what both missed, noise or missing information, propose a change. A café expert in the centre confirms every rule and every change. Below, confirmed rules split into Path A and Path B, which are automated, and a misty boundary where a person decides."
+image_alt: "Illustration: Draft the rule, then ask the expert. Loop 1, Surface: collect cases, AI drafts rules, run on new cases, expert corrects. Loop 2, Diagnose: check real outcomes, find what both missed, noise or missing information, propose a change. A café expert in the centre confirms every rule and every change. Below, the output is pre-approved paths: Path A and Path B are automated, and at a misty boundary a person decides. The expert confirms each condition once; changes inside it skip the double check."
 ---
 
 <figure>
   <a href="/assets/img/expert-rules-cover.webp" aria-label="Open the full-size illustration">
     <img src="/assets/img/expert-rules-cover.webp" width="1376" height="768" loading="eager" fetchpriority="high" decoding="async"
-         alt="Two loops around a café expert. Loop 1, Surface: collect cases, AI drafts rules, run on new cases, expert corrects; repeat until it matches. Loop 2, Diagnose: check real outcomes, find what both missed, noise or missing information, propose a change; outcomes raise the ceiling. The expert decides and confirms every rule and every change. Below, confirmed rules split into paths: Path A and Path B are automated, and at the boundary a person decides.">
+         alt="Two loops around a café expert. Loop 1, Surface: collect cases, AI drafts rules, run on new cases, expert corrects; repeat until it matches. Loop 2, Diagnose: check real outcomes, find what both missed, noise or missing information, propose a change; outcomes raise the ceiling. The expert decides and confirms every rule and every change. Below, the output is pre-approved paths: Path A and Path B are automated, and at the boundary a person decides. Confirm each condition once; changes inside it skip the double check, and the boundary stays with people.">
   </a>
   <figcaption>The whole method on one page: one loop makes judgment explicit, one makes it better, and the expert confirms every change. A conceptual illustration.</figcaption>
 </figure>
