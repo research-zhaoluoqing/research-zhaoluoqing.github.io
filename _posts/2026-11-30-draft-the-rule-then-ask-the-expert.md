@@ -34,7 +34,7 @@ The practical response is to reverse the order of the conversation:
 
 **Do not ask the expert for the rules. Draft the rules, run them on cases, and ask the expert where they are wrong.**
 
-A drafted rule is a better question than "what do you do?" It is concrete enough to disagree with. This essay develops that idea into two loops that work together, and then into a way of choosing what to optimise first. The empirical findings come from the papers cited. The two-loop design is a proposed working method; its benefit has to be tested in the setting where it is used.
+A drafted rule is a better question than "what do you do?" It is concrete enough to disagree with. This essay develops that idea into two loops that work together, and then shows how conditions the expert has confirmed once can let local improvements go ahead without a fresh check of every case. The empirical findings come from the papers cited. The two-loop design is a proposed working method; its benefit has to be tested in the setting where it is used.
 
 ## 1. Why asking for the rules is not enough
 
@@ -125,46 +125,49 @@ In **Loop 2**, we look at outcomes: cups sent back, and customers who return. A 
   <figcaption>Loop 1 makes the manager's judgment explicit. Loop 2 tests it against outcomes, and its proposals return to the manager for confirmation. A hypothetical example.</figcaption>
 </figure>
 
-## 5. Sufficient conditions are local optimisation paths
+## 5. Sufficient conditions let local changes skip the double check
 
-Once rules are explicit, a further question becomes useful: which conditions are enough, on their own, to settle a case?
+In both loops, every change goes back to the expert. That is safe, but it does not scale. If each proposed improvement needs a fresh case-by-case review, the expert becomes the bottleneck, and the method stops at the speed of one person's attention.
 
-In logic-based explanation, a *sufficient reason* for a decision is a minimal set of facts about the case that guarantees the decision, whatever the other facts are ([Darwiche & Hirth, 2020](https://arxiv.org/abs/2002.09284), p.2). Anchors applies a similar idea to black-box models: an if-then rule under which the model's prediction (almost) never changes ([Ribeiro et al., 2018](https://homes.cs.washington.edu/~marcotcr/aaai18.pdf), p.1–2).
+Sufficient conditions are what remove that bottleneck.
 
-Three properties make sufficient conditions useful for workflow design.
+In logic-based explanation, a *sufficient reason* for a decision is a minimal set of facts about a case that guarantees the decision, whatever the other facts are ([Darwiche & Hirth, 2020](https://arxiv.org/abs/2002.09284), p.2). The phrase "whatever the other facts are" is the property that matters here.
 
-**They are strongest at the extremes.** On a public tabular dataset, a single feature was enough to settle the model's prediction at either end of its range, while cases in the middle needed additional conditions (Ribeiro et al., p.3). Near the decision boundary, sufficient conditions became long and narrow; the paper's example needed nine conditions and covered almost nothing else (p.8).
+Suppose the expert has confirmed, once, that a set of conditions is sufficient for a decision. Every case that meets those conditions then has its decision settled in advance, by the expert's own knowledge. A change that acts only on those cases (a simpler rule, a faster route, an automatic decision) does not need the expert to double-check each case again. The guarantee was given when the condition was confirmed.
 
-**There is usually more than one.** A decision can have several sufficient reasons, sometimes very many. Saying a decision was made "because of X" is only strictly correct when X is the only one (Darwiche & Hirth, p.2, p.4). A compact summary of a rule set can therefore miss other routes to the same decision (p.5).
+A confirmed sufficient condition therefore works like a **pre-approval**:
 
-**Some conditions cannot be removed.** A condition that appears in every sufficient reason is necessary: change it alone and the decision changes (p.3). These are the conditions a simplification must not touch.
+- The expert reviews the condition once, not every case it covers.
+- Inside the condition, a local optimisation can go ahead without a new review.
+- Outside it, any change still goes back to the expert.
 
-This suggests treating each confirmed sufficient condition as a **path that can be optimised locally**:
+Each confirmed condition marks out a region where improvement is safe on its own terms. The process can then be optimised locally, one region at a time, instead of being redesigned as a whole.
 
-- Confirm a path with the expert in Loop 1.
-- Test it against outcomes in Loop 2.
-- Automate or simplify that path on its own, without changing the others.
-- Leave cases that no confirmed path covers, especially those near the boundary, to people.
-
-The coverage of the automated paths can grow one confirmed path at a time. The boundary stays where it is hard, and that is where expert attention is most valuable.
-
-An everyday decision shows the shape. Should I personally reply to this email today?
+An everyday decision shows the shape. Suppose an assistant helps me decide which emails to answer personally today, and I want it to do more without checking every choice it makes.
 
 - **Path A:** it is an automated notice. One condition settles it: no reply.
 - **Path B:** a colleague asks me a direct question. That settles it the other way: reply today.
 - **Path C:** the email names a deadline of today. That also settles it: reply today.
 
-Paths B and C reach the same decision independently, so neither is *the* reason for replying. Each can be confirmed and automated without touching the other. The middle is different: I am copied in, the question may or may not be for me, and the tone is unclear. Any rule that tried to settle those cases would need a long list of conditions and would cover only a few emails. Those stay with a person.
+Once I have confirmed these three conditions, the assistant can act on them without asking me each time: archive the notices, put B and C at the top of the list. If I later improve how Path B is handled, for example by drafting the reply automatically, I do not need to re-check Path A or Path C. The middle is different. I am copied in, the question may or may not be for me, and the tone is unclear. No confirmed condition covers those emails, so any change there still comes back to me.
 
 <figure>
   <img src="/assets/img/expert-rules-sufficient-paths-email.webp" width="1200" height="640" loading="lazy" decoding="async"
        alt="Emails arranged from clearly no reply to clearly reply today. The ends are covered by confirmed paths: Path A, an automated notice means no reply; Path B, a colleague asks me a direct question, and Path C, the deadline is today, both mean reply today. The middle band is the boundary, where a person decides.">
-  <figcaption>Confirmed paths settle the ends and can be automated one at a time. Two independent paths lead to the same decision. The boundary stays with a person. A hypothetical example.</figcaption>
+  <figcaption>Confirmed conditions work as a pre-approval: cases they cover, and local changes to how those cases are handled, need no case-by-case check. Two independent conditions lead to the same decision. The boundary still goes to a person. A hypothetical example.</figcaption>
 </figure>
 
-One caution: a sufficient condition found in a model or a rule set is sufficient *for that model or rule set*. Anchors' guarantee is stated with respect to the model and the sampling distribution, not to real-world outcomes (Ribeiro et al., p.4). A path becomes safe to automate only after Loop 2 has checked it against outcomes.
+The guarantee has limits, and they follow from three properties of sufficient conditions.
 
-When reviewing a path with the expert, two questions recover what a compact rule list tends to lose:
+**They are strongest at the extremes.** On a public tabular dataset, a single feature was enough to settle a model's prediction at either end of its range, while cases in the middle needed additional conditions (Ribeiro et al., [2018](https://homes.cs.washington.edu/~marcotcr/aaai18.pdf), p.3). Near the decision boundary, sufficient conditions became long and narrow; the paper's example needed nine conditions and covered almost nothing else (p.8). Pre-approval therefore saves the most review at the ends and almost none near the boundary, where the double check stays.
+
+**There is usually more than one.** A decision can have several sufficient reasons, sometimes very many (Darwiche & Hirth, p.2). Saying a decision was made "because of X" is only strictly correct when X is the only one (p.4). Each condition needs its own confirmation, and pre-approval for one does not extend to another. A compact summary of a rule set can also miss other routes to the same decision (p.5).
+
+**Some conditions cannot be removed.** A condition that appears in every sufficient reason is necessary: change it alone and the decision changes (p.3). A local optimisation must leave these conditions intact. If it alters one, the pre-approval no longer applies and the change goes back to the expert.
+
+Finally, the guarantee is only as good as the evidence behind it. A sufficient condition found in a model or a rule set is sufficient *for that model or rule set*: Anchors' guarantee is stated with respect to the model and the sampling distribution, not to real-world outcomes (Ribeiro et al., p.4). A condition distilled from expert experience becomes a reliable pre-approval only after Loop 2 has checked it against outcomes. It should be re-checked on a sample of cases when the inputs or the outcomes change.
+
+When confirming a condition with the expert, two questions recover what a compact rule list tends to lose:
 
 - What else would lead to the same decision?
 - Which of these conditions, if it changed alone, would change your answer?
@@ -177,7 +180,7 @@ Suppose we are writing a skill that decides whether a research paper should be i
 
 **Loop 2.** Months later, the outcome is visible: which included papers were actually used in the review, and which excluded papers a second reviewer flagged as missing. Two excluded papers turn out to matter. Both were excluded by the "no empirical results" rule, and both were theoretical papers the review depended on. The rule is too broad. The proposed change goes back to the researcher, who confirms a narrower version.
 
-**Paths.** "Duplicate of a later version → exclude" is a sufficient condition that held in every case and against every outcome. It can be automated. "Peer-reviewed study on the target population → include" holds at the clear end of the range. Partial-population studies and preprints remain near the boundary, and they stay with the researcher.
+**Paths.** "Duplicate of a later version → exclude" is a sufficient condition that held in every case and against every outcome. Once the researcher has confirmed it, it can be automated, and the researcher no longer needs to check each duplicate. "Peer-reviewed study on the target population → include" holds at the clear end of the range. Partial-population studies and preprints remain near the boundary, and they stay with the researcher.
 
 The skill becomes reliable one path at a time. It does not become reliable by having its instructions written more carefully on day one.
 
