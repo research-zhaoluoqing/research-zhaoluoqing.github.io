@@ -1,6 +1,6 @@
 ---
 title: "How AI Experts and Business Experts Can Improve Business Logic Together"
-date: 2026-11-30 12:00:00 +0000
+date: 2026-11-30 00:30:00 +0000
 summary: >-
   Experts cannot hand over all of their rules, and procedures do not contain them.
   A drafted rule run against real cases is a better question. Two loops follow:
