@@ -1,5 +1,5 @@
 ---
-title: "How AI Experts and Business Experts Can Improve Business Logic Together"
+title: "How AI and Domain Experts Can Turn Judgment into Rules"
 date: 2026-11-30 00:30:00 +0000
 summary: >-
   Experts cannot hand over all of their rules, and procedures do not contain them.
@@ -151,14 +151,14 @@ The coverage of the automated paths can grow one confirmed path at a time. The b
 An everyday decision shows the shape. Should I personally reply to this email today?
 
 - **Path A:** it is an automated notice. One condition settles it: no reply.
-- **Path B:** my manager is asking me a question. That settles it the other way: reply today.
+- **Path B:** a colleague asks me a direct question. That settles it the other way: reply today.
 - **Path C:** the email names a deadline of today. That also settles it: reply today.
 
 Paths B and C reach the same decision independently, so neither is *the* reason for replying. Each can be confirmed and automated without touching the other. The middle is different: I am copied in, the question may or may not be for me, and the tone is unclear. Any rule that tried to settle those cases would need a long list of conditions and would cover only a few emails. Those stay with a person.
 
 <figure>
   <img src="/assets/img/expert-rules-sufficient-paths-email.webp" width="1200" height="640" loading="lazy" decoding="async"
-       alt="Emails arranged from clearly no reply to clearly reply today. The ends are covered by confirmed paths: Path A, an automated notice means no reply; Path B, my manager asks a question, and Path C, the deadline is today, both mean reply today. The middle band is the boundary, where a person decides.">
+       alt="Emails arranged from clearly no reply to clearly reply today. The ends are covered by confirmed paths: Path A, an automated notice means no reply; Path B, a colleague asks me a direct question, and Path C, the deadline is today, both mean reply today. The middle band is the boundary, where a person decides.">
   <figcaption>Confirmed paths settle the ends and can be automated one at a time. Two independent paths lead to the same decision. The boundary stays with a person. A hypothetical example.</figcaption>
 </figure>
 
