@@ -153,7 +153,7 @@ Once I have confirmed these three conditions, the assistant can act on them with
 
 <figure>
   <img src="/assets/img/expert-rules-sufficient-paths-email.webp" width="1200" height="640" loading="lazy" decoding="async"
-       alt="Emails arranged from clearly no reply to clearly reply today. The ends are covered by confirmed paths: Path A, an automated notice means no reply; Path B, a colleague asks me a direct question, and Path C, the deadline is today, both mean reply today. The middle band is the boundary, where a person decides.">
+       alt="Emails arranged from clearly no reply to clearly reply today. The ends are covered by conditions the expert has confirmed once, which are pre-approved and need no case-by-case check: Path A, an automated notice means no reply; Path B, a colleague asks me a direct question, and Path C, the deadline is today, both mean reply today. The middle band is the boundary, which still goes to a person.">
   <figcaption>Confirmed conditions work as a pre-approval: cases they cover, and local changes to how those cases are handled, need no case-by-case check. Two independent conditions lead to the same decision. The boundary still goes to a person. A hypothetical example.</figcaption>
 </figure>
 
