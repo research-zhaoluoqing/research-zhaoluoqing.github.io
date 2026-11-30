@@ -1,11 +1,11 @@
 ---
-title: "Draft the Rule, Then Ask the Expert"
+title: "How AI Experts and Business Experts Can Improve Business Logic Together"
 date: 2026-11-30 12:00:00 +0000
 summary: >-
   Experts cannot hand over all of their rules, and procedures do not contain them.
   A drafted rule run against real cases is a better question. Two loops follow:
   one to reproduce expert judgment, one to improve it against outcomes.
-standfirst: Two loops for turning expert judgment into rules an AI system can use
+standfirst: "A discussion: draft the rule, then ask the expert — two loops for turning judgment into rules"
 tags: [workflows, evaluation, expertise, agents]
 thumb: /assets/img/expert-rules-cover.webp
 image: /assets/img/expert-rules-cover.webp
