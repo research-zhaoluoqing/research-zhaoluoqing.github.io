@@ -9,12 +9,20 @@ summary: >-
   PDF with data charts and workflow schematics.
 standfirst: Separating what 2024–2026 empirical research proves from working hypotheses on communicating with reasoning models
 tags: [ai-engineering, context-engineering, reasoning-models, verification]
-thumb: /assets/img/overspec-specificity-split.webp
-image: /assets/img/overspec-specificity-split.webp
-image_width: 1200
-image_height: 559
-image_alt: "Two-column diagram separating Dimension A (four categories of static prompt content: task goals and invariants, output format and schema, substitutable procedural scripts, and tone or persona framing, with an overlap badge noting that step order is itself a Category 1 invariant in compliance or safety flows) from Dimension B (three dynamic interaction patterns: complete single-turn delivery, sharded multi-turn requirements showing a 39 percent drop, and post-specification local detail follow-up marked as a working hypothesis)."
+thumb: /assets/img/overspec-cover.webp
+image: /assets/img/overspec-cover.webp
+image_width: 1500
+image_height: 2000
+image_alt: "Illustrated one-page playbook: How to work with frontier AI. Give hard specs upfront, hold back guesses and step scripts, open a fresh window for details, audit in a history-free window. Four windows: 1 Build, 2 Collide (fresh), 3 Drill down (side), 4 Audit (zero history). Put in turn 1: real goal and audience, why and trade-off priority, hard red lines including mandatory step order, a lean output format. Leave out on thinking tasks: drip-fed context, replaceable step scripts, unverified hunches, dozens of micro-rules and worked reasoning examples."
 ---
+
+<figure style="max-width: 34rem; margin-inline: auto;">
+  <a href="/assets/img/overspec-cover.webp" aria-label="Open the full-size illustration">
+    <img src="/assets/img/overspec-cover.webp" width="1500" height="2000" loading="eager" fetchpriority="high" decoding="async"
+         alt="Illustrated one-page playbook titled How to Work with Frontier AI. Key line: give hard specs upfront, hold back guesses and step scripts, open a fresh window for details, audit in a history-free window. Window 1, Build: give all hard facts, why trade-offs, red lines and a lean format; hold back replaceable step scripts and personal guesses; output an unanchored first draft. Window 2, Collide (fresh): input the draft and your own view, ask for two-way critique, never argue inside window 1. Window 3, Drill down (side): ask neutrally or in third person about one detail, discard the chat log, bring back one to three verified facts and rewrite cleanly. Window 4, Audit (zero history): a skeptical reviewer sees only the spec and final draft and hunts omitted rules, literal shortcuts and overclaims. Put in turn 1: real goal and audience, why and trade-off priority, hard red lines including mandatory step order, clean lean output format. Leave out on thinking tasks: drip-feeding context over several turns, replaceable step-by-step scripts, unverified personal hunches, dozens of micro-rules and worked reasoning examples. Test: would an outside expert fail without this line? Yes means turn 1, no means hold it for window 2. Examples rule: zero-shot by default for reasoning; one or two spotless contrast samples for tone and taste. Exceptions: compact step checklists still help smaller models and rigid procedural tasks; prune legacy prompt rules whenever models upgrade.">
+  </a>
+  <figcaption>The protocol on one page: hard boundaries in turn 1, four clean windows instead of one long chat. A practitioner summary; the evidence status of each step is set out below.</figcaption>
+</figure>
 
 > This is a personal research synthesis grounded in public academic papers and
 > public engineering documentation. It is not issued on behalf of any employer
@@ -42,7 +50,7 @@ Most confusion comes from bundling **what is inside a static prompt** with **how
 Pulling static prompt content apart from dynamic interaction gives a cleaner operational map.
 
 <figure>
-  <img src="/assets/img/overspec-specificity-split.webp" width="1200" height="559" loading="eager" fetchpriority="high" decoding="async"
+  <img src="/assets/img/overspec-specificity-split.webp" width="1200" height="559" loading="lazy" decoding="async"
        alt="Two-column schematic separating Dimension A (static prompt content: 1. task goals, facts, why-tradeoffs and hard invariants; 2. output format and schema; 3. substitutable procedural scripts; 4. tone and persona framing, with an overlap callout noting that step order is itself Category 1 in compliance or safety workflows) from Dimension B (dynamic interaction: complete single-turn delivery, sharded multi-turn requirements with a measured 39 percent average drop, and post-spec local detail follow-up marked as a working hypothesis).">
   <figcaption>Separating static prompt content (four categories, with explicit overlap where step order itself is an invariant) from dynamic interaction mode (three patterns).</figcaption>
 </figure>
