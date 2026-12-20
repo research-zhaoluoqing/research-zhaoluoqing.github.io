@@ -1,6 +1,6 @@
 ---
 title: "Why More Specific Instructions—and Multi-Turn Follow-Ups—Can Make Stronger AI Worse"
-date: 2026-12-20 09:00:00 +0000
+date: 2026-12-20 00:30:00 +0000
 summary: >-
   Reviewing 22 empirical papers and lab guides from 2024–2026 shows no monotonic
   law that shorter prompts win—and reveals two direct evidence gaps. Separating
